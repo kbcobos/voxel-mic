@@ -7,6 +7,11 @@ from app import config
 
 def proyectar(x, y, z, angulo):
     """Gira un punto y calcula en qué lugar de la pantalla va."""
+    # Ladea el micrófono antes de girarlo
+    lado = config.INCLINACION_LATERAL
+    x, y = (x * math.cos(lado) + y * math.sin(lado),
+            y * math.cos(lado) - x * math.sin(lado))
+
     # Giro de costado
     x_girado = x * math.cos(angulo) - z * math.sin(angulo)
     z_girado = x * math.sin(angulo) + z * math.cos(angulo)

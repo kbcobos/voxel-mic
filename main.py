@@ -3,8 +3,7 @@ import math
 import pygame
 
 from app import config
-from app.modelos.base import crear_base
-from app.modelos.cabeza import crear_cabeza
+from app.modelos.microfono import crear_microfono
 from app.motor import dibujar
 
 
@@ -13,7 +12,7 @@ def main():
     pantalla = pygame.display.set_mode((config.ANCHO, config.ALTO))
     pygame.display.set_caption("voxel-mic")
     reloj = pygame.time.Clock()
-    voxels = crear_base() + crear_cabeza()
+    voxels = crear_microfono()
 
     corriendo = True
     while corriendo:

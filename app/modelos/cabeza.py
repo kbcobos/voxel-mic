@@ -1,26 +1,22 @@
 import math
 
-GRIS_CLARO = (205, 205, 220)
-GRIS_REJILLA = (80, 80, 100)
-VIOLETA = (170, 80, 255)
+NEGRO = (38, 38, 46)
+GRIS_REJILLA = (95, 95, 110)
 
-RADIO = 8
-TRAMO_RECTO = 4
-ALTURA = 8
+RADIO = 7
+TRAMO_RECTO = 2
+ALTURA = 13
 
 
 def elegir_color(x, y, z):
-    """Decide el color de un cubito según su posición."""
-    if -1 <= y <= 0:
-        return VIOLETA
-
+    """Las líneas de la rejilla son más claras que el fondo."""
     angulo = math.degrees(math.atan2(z, x)) % 360
     linea_vertical = angulo % 30 < 9
-    linea_horizontal = y % 4 == 0
+    linea_horizontal = y % 3 == 0
 
     if linea_vertical or linea_horizontal:
-        return GRIS_CLARO
-    return GRIS_REJILLA
+        return GRIS_REJILLA
+    return NEGRO
 
 
 def crear_cabeza():
