@@ -4,6 +4,7 @@ import pygame
 
 from app import config
 from app.modelos.base import crear_base
+from app.modelos.cabeza import crear_cabeza
 from app.motor import dibujar
 
 
@@ -12,7 +13,7 @@ def main():
     pantalla = pygame.display.set_mode((config.ANCHO, config.ALTO))
     pygame.display.set_caption("voxel-mic")
     reloj = pygame.time.Clock()
-    voxels = crear_base()
+    voxels = crear_base() + crear_cabeza()
 
     corriendo = True
     while corriendo:
