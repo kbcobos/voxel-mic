@@ -3,6 +3,7 @@ import math
 import pygame
 
 from app import config
+from app.efectos import crear_puntos, dibujar_halo, dibujar_puntos
 from app.modelos.microfono import crear_microfono
 from app.motor import dibujar
 from app.texto import dibujar_texto
@@ -14,6 +15,7 @@ def main():
     pygame.display.set_caption("voxel-mic")
     reloj = pygame.time.Clock()
     voxels = crear_microfono()
+    puntos = crear_puntos()
 
     corriendo = True
     while corriendo:
@@ -26,6 +28,8 @@ def main():
         flotacion = math.sin(segundos * 2) * config.ALTURA_FLOTACION
 
         pantalla.fill(config.FONDO)
+        dibujar_halo(pantalla, segundos)
+        dibujar_puntos(pantalla, puntos)
         dibujar(pantalla, voxels, angulo, flotacion)
         dibujar_texto(pantalla, config.DEDICATORIA, config.ALTURA_TEXTO)
         pygame.display.flip()
