@@ -22,10 +22,8 @@ Un micrófono 3D hecho de cubitos (voxels) que flota y gira entre luces de neón
 ## Cómo ejecutarlo
 
 ```bash
-git clone https://github.com/TU-USUARIO/voxel-mic.git
+git clone https://github.com/kbcobos/voxel-mic.git
 cd voxel-mic
-python -m venv .venv
-.venv\Scripts\activate        # en Mac/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 python main.py
 ```
